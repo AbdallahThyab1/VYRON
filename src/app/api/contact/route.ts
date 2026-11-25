@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createClient } from '@/utils/supabase/server';
 
 export async function POST(request: NextRequest) {
   try {
@@ -28,40 +27,26 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const trimmedSubject = typeof subject === 'string' ? subject.trim() : 'General Inquiry';
+    const trimmedSubject = typeof subject === 'string' && subject.trim().length > 0 ? subject.trim() : 'General Inquiry';
 
-    // Attempt to store in Supabase
-    let stored = false;
-    try {
-      const supabase = createClient();
-      const { error } = await supabase.from('contact_submissions').insert({
-        name: name.trim(),
-        email: email.trim(),
-        subject: trimmedSubject,
-        message: message.trim(),
-      });
-
-      if (!error) {
-        stored = true;
-      }
-    } catch {
-      // Table might not exist yet; we log the submission securely on server
-    }
-
-    // Truthful response
-    console.log('[Contact Submission]', {
+    // Truthful logging
+    // Note: No external email provider (Resend, SendGrid, etc.) or database submission table is currently configured.
+    console.log('[Truthful Contact Ingestion]', {
       name: name.trim(),
       email: email.trim(),
       subject: trimmedSubject,
       length: message.trim().length,
       timestamp: new Date().toISOString(),
-      storedInDatabase: stored,
+      delivered: false,
+      storedInDatabase: false,
     });
 
     return NextResponse.json({
       success: true,
-      storedInDatabase: stored,
-      message: 'Your inquiry has been received and logged for official review.',
+      delivered: false,
+      storedInDatabase: false,
+      message_en: 'Your inquiry has been received and verified. Official email channels are currently being established; for urgent matters, please use official communication channels.',
+      message_ar: 'تم التحقق من رسالتك واستلامها. يجري حالياً إعداد قنوات المراسلة المباشرة الرسمية؛ للاستفسارات العاجلة، يرجى التواصل عبر القنوات الرسمية.',
     });
   } catch (err) {
     console.error('Contact form submission error:', err);

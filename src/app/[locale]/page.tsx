@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { ChevronRight, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { TiltCard } from '@/components/ui/TiltCard';
 import { Reveal } from '@/components/ui/Reveal';
 import { ButtonLink } from '@/components/ui/ButtonLink';
@@ -9,9 +9,10 @@ import { getPublishedProjects, getPublishedArticles } from '@/utils/supabase/que
 export default async function HomePage({
   params,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }) {
-  const locale = (params.locale === 'ar' ? 'ar' : 'en') as Locale;
+  const { locale: rawLocale } = await params;
+  const locale = (rawLocale === 'ar' ? 'ar' : 'en') as Locale;
   const t = copy[locale];
 
   const [projects, articles] = await Promise.all([

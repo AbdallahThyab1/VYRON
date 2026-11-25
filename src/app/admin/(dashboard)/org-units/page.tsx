@@ -8,7 +8,7 @@ export const metadata = {
 };
 
 export default async function AdminOrgUnitsPage() {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const { data: orgUnits, error } = await supabase
     .from('organization_units')

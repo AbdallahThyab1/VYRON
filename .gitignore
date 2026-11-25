@@ -39,3 +39,4 @@ dist-ssr
 
 # Agent skills cache
 .agents/
+supabase/.temp/

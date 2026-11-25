@@ -1,6 +1,6 @@
 import { createClient } from '@/utils/supabase/server';
 import { toggleTeamPublication } from '@/app/admin/actions';
-import { Users2, CheckCircle2 } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { type PublicationStatus } from '@/types/database';
 
 export const metadata = {
@@ -8,7 +8,7 @@ export const metadata = {
 };
 
 export default async function AdminTeamsPage() {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   // Fetch teams and responsibilities
   const { data: teams, error: teamsError } = await supabase

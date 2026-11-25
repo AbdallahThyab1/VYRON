@@ -39,12 +39,24 @@ export default async function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
 
   // Strict server-side authentication protection
   if (!user) {
     redirect('/admin/login');
+  }
+
+  // Strict database-level authorization check against public.admin_users
+  const { data: adminRecord } = await supabase
+    .from('admin_users')
+    .select('display_name, role, is_active')
+    .eq('user_id', user.id)
+    .eq('is_active', true)
+    .single();
+
+  if (!adminRecord) {
+    redirect('/admin/login?error=forbidden');
   }
 
   return (
@@ -60,7 +72,7 @@ export default async function AdminLayout({
           />
           <div>
             <div className="font-bold text-sm tracking-wider">VYRON ADMIN</div>
-            <div className="text-[11px] text-[var(--text-dim)]">Console & CMS</div>
+            <div className="text-[11px] text-[var(--accent-violet)]">{adminRecord.role}</div>
           </div>
         </div>
 
@@ -86,12 +98,10 @@ export default async function AdminLayout({
             <span>View Public Site</span>
           </Link>
 
-          {user && (
-            <div className="text-[11px] text-[var(--text-dim)] truncate">
-              Signed in as: <br />
-              <strong className="text-[var(--text-muted)]">{user.email}</strong>
-            </div>
-          )}
+          <div className="text-[11px] text-[var(--text-dim)] truncate">
+            {adminRecord.display_name} <br />
+            <strong className="text-[var(--text-muted)]">{user.email}</strong>
+          </div>
 
           <form action={signOutAction}>
             <button

@@ -1,6 +1,6 @@
 import { createClient } from '@/utils/supabase/server';
 import { toggleProjectPublication } from '@/app/admin/actions';
-import { FolderGit2, PlusCircle, Inbox } from 'lucide-react';
+import { Inbox } from 'lucide-react';
 import { type PublicationStatus } from '@/types/database';
 
 export const metadata = {
@@ -8,7 +8,7 @@ export const metadata = {
 };
 
 export default async function AdminProjectsPage() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: projects, error } = await supabase
     .from('projects')
     .select('*')

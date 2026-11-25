@@ -1,12 +1,12 @@
 import { createClient } from '@/utils/supabase/server';
-import { Image as ImageIcon, Inbox } from 'lucide-react';
+import { Inbox } from 'lucide-react';
 
 export const metadata = {
   title: 'Media Assets — VYRON Admin',
 };
 
 export default async function AdminMediaPage() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: media, error } = await supabase
     .from('media_assets')
     .select('*')

@@ -34,6 +34,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
       }
 
       setStatus('success');
+      setErrorMessage(locale === 'ar' ? data.message_ar : data.message_en);
       setName('');
       setEmail('');
       setSubject('');
@@ -107,7 +108,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
       {status === 'success' && (
         <div className="form-feedback success-feedback" role="status">
           <CheckCircle2 size={18} />
-          <span>{t.messageSuccess}</span>
+          <span>{errorMessage || t.messageSuccess}</span>
         </div>
       )}
 

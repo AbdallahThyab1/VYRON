@@ -1,6 +1,6 @@
 import { createClient } from '@/utils/supabase/server';
 import { toggleArticlePublication } from '@/app/admin/actions';
-import { Newspaper, Inbox } from 'lucide-react';
+import { Inbox } from 'lucide-react';
 import { type PublicationStatus } from '@/types/database';
 
 export const metadata = {
@@ -8,7 +8,7 @@ export const metadata = {
 };
 
 export default async function AdminArticlesPage() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: articles, error } = await supabase
     .from('articles')
     .select('*')

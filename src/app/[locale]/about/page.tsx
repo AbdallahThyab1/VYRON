@@ -7,20 +7,22 @@ import { copy, type Locale } from '@/data/content';
 export async function generateMetadata({
   params,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const locale = (params.locale === 'ar' ? 'ar' : 'en') as Locale;
+  const { locale: rawLocale } = await params;
+  const locale = (rawLocale === 'ar' ? 'ar' : 'en') as Locale;
   return {
     title: locale === 'ar' ? 'عن VYRON' : 'About VYRON',
   };
 }
 
-export default function AboutPage({
+export default async function AboutPage({
   params,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }) {
-  const locale = (params.locale === 'ar' ? 'ar' : 'en') as Locale;
+  const { locale: rawLocale } = await params;
+  const locale = (rawLocale === 'ar' ? 'ar' : 'en') as Locale;
   const t = copy[locale];
 
   return (

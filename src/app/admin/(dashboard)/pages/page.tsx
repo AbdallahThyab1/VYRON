@@ -1,5 +1,5 @@
 import { createClient } from '@/utils/supabase/server';
-import { FileText, Layers } from 'lucide-react';
+import { FileText } from 'lucide-react';
 
 export const metadata = {
   title: 'Pages & Content — VYRON Admin',
@@ -15,7 +15,7 @@ const pagesList = [
 ];
 
 export default async function AdminPagesPage() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: dbPages } = await supabase.from('pages').select('*');
   const { data: dbSections } = await supabase.from('page_sections').select('*');
 

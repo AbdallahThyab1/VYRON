@@ -2,7 +2,6 @@ import {
   BrainCircuit,
   CalendarDays,
   Check,
-  Compass,
   GraduationCap,
   Handshake,
   Lightbulb,

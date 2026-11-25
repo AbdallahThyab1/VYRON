@@ -5,7 +5,6 @@ import {
   FolderGit2,
   Calendar,
   Newspaper,
-  Image as ImageIcon,
   CheckCircle2,
   Clock,
   ShieldAlert,
@@ -13,7 +12,7 @@ import {
 import Link from 'next/link';
 
 export default async function AdminDashboardPage() {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   // Query baseline stats
   const [

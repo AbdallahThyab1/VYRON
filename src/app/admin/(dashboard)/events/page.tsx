@@ -1,6 +1,6 @@
 import { createClient } from '@/utils/supabase/server';
 import { toggleEventPublication } from '@/app/admin/actions';
-import { Calendar, Inbox } from 'lucide-react';
+import { Inbox } from 'lucide-react';
 import { type PublicationStatus } from '@/types/database';
 
 export const metadata = {
@@ -8,7 +8,7 @@ export const metadata = {
 };
 
 export default async function AdminEventsPage() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: events, error } = await supabase
     .from('events')
     .select('*')

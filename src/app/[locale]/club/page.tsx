@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Users, ArrowUpRight, Check, ChevronDown } from 'lucide-react';
+import { Users, ArrowUpRight, Check, ChevronDown, Clock } from 'lucide-react';
 import { Reveal } from '@/components/ui/Reveal';
 import { TiltCard } from '@/components/ui/TiltCard';
 import { ButtonLink } from '@/components/ui/ButtonLink';
@@ -10,9 +10,10 @@ import { getPublicTeams } from '@/utils/supabase/queries';
 export async function generateMetadata({
   params,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const locale = (params.locale === 'ar' ? 'ar' : 'en') as Locale;
+  const { locale: rawLocale } = await params;
+  const locale = (rawLocale === 'ar' ? 'ar' : 'en') as Locale;
   return {
     title: locale === 'ar' ? 'نادي VYRON — مجتمع تقني' : 'VYRON Club — Community',
   };
@@ -21,12 +22,13 @@ export async function generateMetadata({
 export default async function ClubPage({
   params,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }) {
-  const locale = (params.locale === 'ar' ? 'ar' : 'en') as Locale;
+  const { locale: rawLocale } = await params;
+  const locale = (rawLocale === 'ar' ? 'ar' : 'en') as Locale;
   const t = copy[locale];
 
-  // Retrieve published teams or institutional fallback
+  // Retrieve ONLY published teams from Supabase database
   const teams = await getPublicTeams(locale);
 
   return (
@@ -104,41 +106,55 @@ export default async function ClubPage({
           <p>{t.teamsCopy}</p>
         </div>
 
-        <div className="teams-grid">
-          {teams.map((team, index) => {
-            const Icon = team.icon;
-            return (
-              <TiltCard key={team.slug} className="team-card">
-                <div className="team-top">
-                  <span>0{index + 1}</span>
-                  <div className="icon-box">
-                    <Icon size={22} aria-hidden="true" />
+        {teams.length === 0 ? (
+          <div className="p-8 border border-[var(--border-violet)] rounded-xl bg-[rgba(23,19,38,0.5)] text-center max-w-xl mx-auto my-8">
+            <Clock size={36} className="text-[var(--accent-violet)] mx-auto mb-3" />
+            <h3 className="text-base font-semibold mb-2">
+              {locale === 'ar' ? 'الفرق قيد الإعداد المؤسسي' : 'Specialized Teams Under Institutional Review'}
+            </h3>
+            <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+              {locale === 'ar'
+                ? 'تخضع الفرق التخصصية الست ومسؤولياتها حالياً للمراجعة والاعتماد المؤسسي الداخلي، وستُتاح بياناتها هنا فور اعتماد نشرها رسمياً عبر لوحة الإدارة.'
+                : 'The six specialized teams and their designated scopes are currently under internal institutional review. Approved team structures will appear here once officially published via the Admin console.'}
+            </p>
+          </div>
+        ) : (
+          <div className="teams-grid">
+            {teams.map((team, index) => {
+              const Icon = team.icon;
+              return (
+                <TiltCard key={team.slug} className="team-card">
+                  <div className="team-top">
+                    <span>0{index + 1}</span>
+                    <div className="icon-box">
+                      <Icon size={22} aria-hidden="true" />
+                    </div>
                   </div>
-                </div>
 
-                <h2>{team.name}</h2>
-                <p className="team-purpose">{team.purpose}</p>
+                  <h2>{team.name}</h2>
+                  <p className="team-purpose">{team.purpose}</p>
 
-                {team.responsibilities.length > 0 && (
-                  <details>
-                    <summary>
-                      <span>{t.responsibilities}</span>
-                      <ChevronDown size={16} aria-hidden="true" />
-                    </summary>
-                    <ul>
-                      {team.responsibilities.map((resp, rIdx) => (
-                        <li key={rIdx}>
-                          <Check size={14} aria-hidden="true" />
-                          <span>{resp}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                )}
-              </TiltCard>
-            );
-          })}
-        </div>
+                  {team.responsibilities.length > 0 && (
+                    <details>
+                      <summary>
+                        <span>{t.responsibilities}</span>
+                        <ChevronDown size={16} aria-hidden="true" />
+                      </summary>
+                      <ul>
+                        {team.responsibilities.map((resp, rIdx) => (
+                          <li key={rIdx}>
+                            <Check size={14} aria-hidden="true" />
+                            <span>{resp}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
+                </TiltCard>
+              );
+            })}
+          </div>
+        )}
       </Reveal>
 
       {/* Collaboration statement */}

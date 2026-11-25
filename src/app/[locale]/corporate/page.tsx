@@ -8,20 +8,22 @@ import { corporateResponsibilities, copy, type Locale } from '@/data/content';
 export async function generateMetadata({
   params,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const locale = (params.locale === 'ar' ? 'ar' : 'en') as Locale;
+  const { locale: rawLocale } = await params;
+  const locale = (rawLocale === 'ar' ? 'ar' : 'en') as Locale;
   return {
     title: locale === 'ar' ? 'VYRON Corporate — الشركة الأم' : 'VYRON Corporate',
   };
 }
 
-export default function CorporatePage({
+export default async function CorporatePage({
   params,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }) {
-  const locale = (params.locale === 'ar' ? 'ar' : 'en') as Locale;
+  const { locale: rawLocale } = await params;
+  const locale = (rawLocale === 'ar' ? 'ar' : 'en') as Locale;
   const t = copy[locale];
 
   return (
