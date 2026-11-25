@@ -1,3 +1,4 @@
+# Logs
 logs
 *.log
 npm-debug.log*
@@ -6,11 +7,26 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Build cache
+tsconfig.tsbuildinfo
+
+# Dependencies
 node_modules
+
+# Next.js build output
+.next/
+out/
+
+# Production build artifacts
 dist
 dist-ssr
+
+# Environment variables (Never commit secret or local env files)
+.env
+.env*.local
 *.local
 
+# Editor directories and files
 .vscode/*
 !.vscode/extensions.json
 .idea
@@ -20,4 +36,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-.env
+
+# Agent skills cache
+.agents/
