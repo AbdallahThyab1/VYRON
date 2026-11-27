@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Instagram } from 'lucide-react';
 import { Logo } from '@/components/brand/Logo';
 import { LanguageSwitch } from './LanguageSwitch';
 import { navItems, copy, type Locale } from '@/data/content';
@@ -61,6 +61,16 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           })}
 
           <LanguageSwitch currentLocale={locale} />
+          <a
+            href="https://www.instagram.com/vyron.group/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="VYRON Instagram"
+            className="instagram-link"
+            onClick={() => setOpen(false)}
+          >
+            <Instagram size={20} />
+          </a>
         </nav>
 
         <button

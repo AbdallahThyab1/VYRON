@@ -1629,3 +1629,15 @@ h1 em, h2 span, .hero h1 em {
   color: #fbbf24;
   border: 1px solid rgba(245, 158, 11, 0.3);
 }
+.instagram-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.instagram-link:hover {
+  color: #a78bfa;
+  transform: translateY(-2px);
+}
